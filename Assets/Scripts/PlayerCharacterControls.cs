@@ -7,7 +7,7 @@ public class PlayerCharacterControls : MonoBehaviour
     public PlayerMovement movement;
     public AudioSource playerShoot;
 
-    InputAction attackAction;
+    public InputAction attackAction;
     InputAction moveAimAction;
     InputAction jumpAction;
     InputAction aimAction;

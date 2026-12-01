@@ -4,11 +4,12 @@ public class EnemyHealth : MonoBehaviour
 
     private SpriteRenderer spriteRenderer;
     private PlayerBullet playerBullet;
+    public AudioSource enemyDeathSound;
     public float enemyHealth = 100f;
     public float maxEnemyHealth = 100f;
 
     public GameObject enemy;
-    private bool isEnemyDead;
+    public bool isEnemyDead;
     bool isEnemyHit = false;
     float time = 0.4f;
     public bool updateEnemyHealth = false;
@@ -32,16 +33,29 @@ public class EnemyHealth : MonoBehaviour
         }
     }
 
+    void EnemyDeathSound()
+    {
+        if (enemyHealth <= 0)
+        {
+            enemyDeathSound.Play();
+            Debug.Log("Audio played!");
+        }
+    }
+
     public void EnemyDamage(float playerDamage)
     {
         enemyHealth -= playerDamage;
         updateEnemyHealth = true;
+        
 
         if (enemyHealth <= 0 && isEnemyDead == false)
         {
+            enemyDeathSound.Play();
+            Debug.Log("Audio played!");
             isEnemyDead = true;
             Destroy(gameObject);
         }
+
     }
 
     void OnCollisionEnter2D(Collision2D collision)
@@ -52,4 +66,6 @@ public class EnemyHealth : MonoBehaviour
             Destroy(enemy);
         }
     }
+
+  
 }
