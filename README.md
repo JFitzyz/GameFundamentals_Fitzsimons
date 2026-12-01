@@ -1,7 +1,9 @@
 # Game Fundamentals Project
 
 Updates:
-- Added shooting mechanics for Milestone 3
+Milestone 5 in progress
 
 Asset Credits
-- Johnathon (All sprite assets and map design)
+- Johnathon Fitzsimons (Tile set, character sprite, enemy sprites)
+- JSFXR (Sound effects https://sfxr.me/)
+- brgfx (Level background)
