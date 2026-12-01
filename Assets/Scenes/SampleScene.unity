@@ -6969,6 +6969,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5511673024120379059, guid: b554e8af5bec61e42b6eeb6de10a0771, type: 3}
   m_PrefabInstance: {fileID: 1252875237}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1252875239 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 633799464326271781, guid: b554e8af5bec61e42b6eeb6de10a0771, type: 3}
+  m_PrefabInstance: {fileID: 1252875237}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 419665416}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c036eeef93c9af42abf934aabb88129, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
 --- !u!114 &1252875244
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6982,7 +6993,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCharacterControls
   gun: {fileID: 2127817153}
-  movement: {fileID: 0}
+  movement: {fileID: 1252875239}
 --- !u!114 &1252875250
 MonoBehaviour:
   m_ObjectHideFlags: 0
