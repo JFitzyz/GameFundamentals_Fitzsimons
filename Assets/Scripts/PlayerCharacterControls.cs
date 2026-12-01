@@ -5,6 +5,7 @@ public class PlayerCharacterControls : MonoBehaviour
 {
     public Spawner gun = null;
     public PlayerMovement movement;
+    public AudioSource playerShoot;
 
     InputAction attackAction;
     InputAction moveAimAction;
@@ -31,6 +32,10 @@ public class PlayerCharacterControls : MonoBehaviour
         if (jumpAction.WasPressedThisFrame())
         {
             movement.isJumpRequested = true;
+        }
+        if (attackAction.WasPressedThisFrame())
+        {
+            playerShoot.Play();
         }
 
     }
