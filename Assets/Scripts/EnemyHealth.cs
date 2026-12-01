@@ -50,10 +50,13 @@ public class EnemyHealth : MonoBehaviour
 
         if (enemyHealth <= 0 && isEnemyDead == false)
         {
-            enemyDeathSound.Play();
-            Debug.Log("Audio played!");
             isEnemyDead = true;
             Destroy(gameObject);
+        }
+
+        if (isEnemyDead == true)
+        {
+            EnemyDeathSound();
         }
 
     }
@@ -65,7 +68,5 @@ public class EnemyHealth : MonoBehaviour
             isEnemyHit = true;
             Destroy(enemy);
         }
-    }
-
-  
+    }  
 }
