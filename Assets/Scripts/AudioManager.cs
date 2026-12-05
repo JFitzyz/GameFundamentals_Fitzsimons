@@ -22,15 +22,16 @@ public class AudioManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-       
+        if (enemyHealth.enemyHealth <= 0 /*&& enemyHealth.isEnemyDead == false*/)
+        {
+            enemyDeath.Play();
+            Debug.Log("ARE YOU PLAYING????");
+        }
     }
 
     public void EnemyDeadSound()
     {
-        if (enemyHealth.enemyHealth <= 0 && enemyHealth.isEnemyDead == false)
-        {
-            enemyHealth.enemyDeathSound.Play();
-        }
+        enemyDeath.enabled = true;
     }
     void ShootSound()
     {
