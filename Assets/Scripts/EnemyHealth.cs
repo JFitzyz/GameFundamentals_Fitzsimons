@@ -3,23 +3,20 @@ public class EnemyHealth : MonoBehaviour
 {
 
     private SpriteRenderer spriteRenderer;
+    public VFXManager vfx;
     private PlayerBullet playerBullet;
     public float enemyHealth = 100f;
     public float maxEnemyHealth = 100f;
-
-    public GameObject enemy;
     public bool isEnemyDead;
     bool isEnemyHit = false;
     float time = 0.4f;
     public bool updateEnemyHealth = false;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
         playerBullet = GetComponent<PlayerBullet>();
+        vfx = GetComponent<VFXManager>();
     }
-
-    // Update is called once per frame
     public void Update()
     {
         if (isEnemyHit == true)
@@ -32,15 +29,6 @@ public class EnemyHealth : MonoBehaviour
         }
     }
 
-    //void EnemyDeathSound()
-    //{
-    //    if (enemyHealth <= 0)
-    //    {
-    //        enemyDeathSound.Play();
-    //        Debug.Log("Audio played!");
-    //    }
-    //}
-
     public void EnemyDamage(float playerDamage)
     {
         enemyHealth -= playerDamage;
@@ -51,13 +39,8 @@ public class EnemyHealth : MonoBehaviour
         {
             isEnemyDead = true;
             Destroy(gameObject);
+            vfx.EnemyDeadAnim();
         }
-
-        //if (isEnemyDead == true)
-        //{
-        //    EnemyDeathSound();
-        //}
-
     }
 
     void OnCollisionEnter2D(Collision2D collision)
@@ -65,7 +48,8 @@ public class EnemyHealth : MonoBehaviour
         if (gameObject.tag == "PlayerBullet")
         {
             isEnemyHit = true;
-            Destroy(enemy);
+            vfx.EnemyDeadAnim();
+            Destroy(gameObject);
         }
     }  
 }

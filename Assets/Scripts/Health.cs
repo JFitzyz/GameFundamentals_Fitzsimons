@@ -17,13 +17,11 @@ public class Health : MonoBehaviour, IDamageable
     bool isHit = false;
     float time = 0.4f;
     public bool updateHealth = false;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (isHit == true)

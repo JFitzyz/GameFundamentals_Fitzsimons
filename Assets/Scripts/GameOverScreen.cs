@@ -10,17 +10,6 @@ public class GameOverScreen : MonoBehaviour
     public GameObject player;
     public Health health;
     public bool isActive = false;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 
     public void gameOver()
     {
