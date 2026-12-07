@@ -8,20 +8,25 @@ public class VFXManager : MonoBehaviour
     {
         enemyHealth = GetComponent<EnemyHealth>();
         enemyDeadAnim = GetComponent<Animation>();
+        EnemyDeadAnim();
     }
     public void EnemyDeadAnim()
     {
-        if (enemyHealth.enemyHealth <= 0)
+        if (gameObject.tag == "PlayerBullet")
         {
             enemyDeadAnim.enabled = true;
             enemyDeadAnim.Play();
             Debug.Log("Enemy died and kaboomed!");
         }
-        if (enemyHealth.enemyHealth >= 1)
+
+        // TRY USING PLAYER BULLET INSTEAD OF ENEMY HEALTH!
+    }
+
+    public void OnCollisionEnter2D(Collision2D other)
+    {
+        if (gameObject.tag == "PlayerBullet")
         {
-            enemyDeadAnim.enabled = false;
-            Debug.Log("Enemy is ticking timebomb");
+            EnemyDeadAnim();
         }
-        
     }
 }

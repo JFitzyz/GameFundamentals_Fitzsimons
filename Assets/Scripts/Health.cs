@@ -10,7 +10,6 @@ public class Health : MonoBehaviour, IDamageable
     private SpriteRenderer spriteRenderer;
     public float health = 100f;
     public float maxHealth = 100f;
-
     public GameOverScreen gameManager;
     public GameObject player;
     public bool isDead;

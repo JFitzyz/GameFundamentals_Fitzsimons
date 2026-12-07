@@ -39,7 +39,6 @@ public class EnemyHealth : MonoBehaviour
         {
             isEnemyDead = true;
             Destroy(gameObject);
-            vfx.EnemyDeadAnim();
         }
     }
 
@@ -48,7 +47,6 @@ public class EnemyHealth : MonoBehaviour
         if (gameObject.tag == "PlayerBullet")
         {
             isEnemyHit = true;
-            vfx.EnemyDeadAnim();
             Destroy(gameObject);
         }
     }  
