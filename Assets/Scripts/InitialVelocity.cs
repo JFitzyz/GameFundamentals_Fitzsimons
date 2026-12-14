@@ -15,7 +15,13 @@ public class InitialVelocity : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D other)
     {
-        Destroy(playerBullet);
-        Destroy(enemyBullet);
+        if (gameObject.tag == "PlayerBullet")
+        {
+            Destroy(playerBullet);
+        }
+        if (gameObject.tag == "Enemy")
+        {
+            Destroy(enemyBullet);
+        }
     }
 }
