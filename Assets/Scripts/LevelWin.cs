@@ -5,6 +5,7 @@ public class LevelWin : MonoBehaviour
 {
     public GameObject endOfLevelUI;
     public GameObject endOfLevel;
+    public AudioSource levelWon;
     public Rigidbody2D rb;
     public GameObject player;
     bool isActive = false;
@@ -26,6 +27,8 @@ public class LevelWin : MonoBehaviour
         if (collision.gameObject.tag == "Player")
         {
             endOfLevelUI.SetActive(true);
+            levelWon.Play();
+            Debug.Log("Audio played!");
         }
     }
 }

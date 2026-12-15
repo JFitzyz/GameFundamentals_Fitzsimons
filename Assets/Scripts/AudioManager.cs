@@ -4,6 +4,7 @@ public class AudioManager : MonoBehaviour
 {
 
     public EnemyHealth enemyHealth;
+    public EnemyController enemyController;
     public PlayerCharacterControls controls;
     public GameOverScreen gameOverScreen;
     public GameObject playerCharacter;
@@ -11,12 +12,17 @@ public class AudioManager : MonoBehaviour
     public AudioSource gameOver;
     public AudioSource enemyDeath;
 
+    public AudioSource enemyShoot;
+    public AudioSource levelWon;
+    public AudioSource projectileHit;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         enemyHealth = GetComponent<EnemyHealth>();
         gameOverScreen = GetComponent<GameOverScreen>();
         controls = GetComponent<PlayerCharacterControls>();
+        
     }
 
     // Update is called once per frame
@@ -39,6 +45,14 @@ public class AudioManager : MonoBehaviour
         {
             controls.playerShoot.Play();
             Debug.Log("Shoot sound played!");
+        }
+    }
+    void EnemyShootSound()
+    {
+        if (gameObject.tag == "EnemyBullet")
+        {
+            Debug.Log("Audio playing!");
+            enemyShoot.Play();
         }
     }
 
